@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование API RealEstatePro</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { color: #243F5C; text-align: center; }
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .test-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #243F5C;
+        }
+        .test-card.success { border-left-color: #10b981; }
+        .test-card.error { border-left-color: #ef4444; }
+        .test-card.pending { border-left-color: #f59e0b; }
+        .test-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .test-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .test-status.pending { background: #fef3c7; color: #d97706; }
+        .test-status.success { background: #d1fae5; color: #065f46; }
+        .test-status.error { background: #fee2e2; color: #991b1b; }
+        .test-result {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .test-btn {
+            background: #243F5C;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .test-btn:hover { background: #1a2f44; }
+        .test-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .summary {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+        .summary-item {
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        .summary-item .number {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .summary-item .label { font-size: 14px; color: #666; }
+        .summary-item.total .number { color: #243F5C; }
+        .summary-item.passed .number { color: #10b981; }
+        .summary-item.failed .number { color: #ef4444; }
+        .summary-item.pending .number { color: #f59e0b; }
+        .full-width { grid-column: 1 / -1; }
+        .status-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-dot.green { background: #10b981; }
+        .status-dot.red { background: #ef4444; }
+        .status-dot.yellow { background: #f59e0b; }
+        .status-dot.gray { background: #9ca3af; }
+        @media (max-width: 768px) {
+            .test-grid { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🧪 Тестирование API RealEstatePro</h1>
+    <p style="text-align: center; color: #666;">Проверка подключения к серверу и базы данных</p>
+
+    <div class="summary" id="summary">
+        <div class="summary-grid">
+            <div class="summary-item total">
+                <div class="number" id="totalTests">0</div>
+                <div class="label">Всего тестов</div>
+            </div>
+            <div class="summary-item passed">
+                <div class="number" id="passedTests">0</div>
+                <div class="label">✅ Пройдено</div>
+            </div>
+            <div class="summary-item failed">
+                <div class="number" id="failedTests">0</div>
+                <div class="label">❌ Провалено</div>
+            </div>
+            <div class="summary-item pending">
+                <div class="number" id="pendingTests">0</div>
+                <div class="label">⏳ В процессе</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-grid" id="testsContainer">
+        <!-- Тесты будут добавлены через JavaScript -->
+    </div>
+
+    <script>
+        // ========== КОНФИГУРАЦИЯ ==========
+        const API_URL = 'http://localhost:5000/api';
+        let totalTests = 0;
+        let passedTests = 0;
+        let failedTests = 0;
+        let pendingTests = 0;
+        let authToken = null;
+        let testUserId = null;
+
+        // ========== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ==========
+
+        function updateSummary() {
+            document.getElementById('totalTests').textContent = totalTests;
+            document.getElementById('passedTests').textContent = passedTests;
+            document.getElementById('failedTests').textContent = failedTests;
+            document.getElementById('pendingTests').textContent = pendingTests;
+        }
+
+        function createTestCard(id, title, description) {
+            const container = document.getElementById('testsContainer');
+            const card = document.createElement('div');
+            card.className = 'test-card pending';
+            card.id = `test-${id}`;
+            card.innerHTML = `
+                <div class="test-title">
+                    <span>${title}</span>
+                    <span class="test-status pending" id="status-${id}">⏳ Ожидание</span>
+                </div>
+                <p style="color: #666; font-size: 14px; margin: 5px 0;">${description}</p>
+                <div class="test-result" id="result-${id}">⏳ Запуск теста...</div>
+                <button class="test-btn" id="btn-${id}" onclick="runTest('${id}')">▶ Запустить</button>
+            `;
+            container.appendChild(card);
+            totalTests++;
+            pendingTests++;
+            updateSummary();
+            return card;
+        }
+
+        function updateTestStatus(id, status, message, isSuccess = null) {
+            const statusEl = document.getElementById(`status-${id}`);
+            const resultEl = document.getElementById(`result-${id}`);
+            const card = document.getElementById(`test-${id}`);
+            const btn = document.getElementById(`btn-${id}`);
+
+            if (status === 'running') {
+                statusEl.className = 'test-status pending';
+                statusEl.textContent = '⏳ Выполняется...';
+                resultEl.textContent = '🔄 Выполняется запрос...';
+                btn.disabled = true;
+            } else if (status === 'success') {
+                statusEl.className = 'test-status success';
+                statusEl.textContent = '✅ Успешно';
+                card.className = 'test-card success';
+                resultEl.textContent = message || '✅ Тест пройден успешно!';
+                passedTests++;
+                pendingTests--;
+                btn.disabled = true;
+                btn.textContent = '✅ Выполнено';
+            } else if (status === 'error') {
+                statusEl.className = 'test-status error';
+                statusEl.textContent = '❌ Ошибка';
+                card.className = 'test-card error';
+                resultEl.textContent = message || '❌ Тест провален';
+                failedTests++;
+                pendingTests--;
+                btn.disabled = true;
+                btn.textContent = '❌ Ошибка';
+            }
+            updateSummary();
+        }
+
+        // ========== ТЕСТЫ ==========
+
+        // Тест 1: Проверка сервера
+        async function testServer() {
+            try {
+                const response = await fetch(`${API_URL}/test`);
+                const data = await response.json();
+                if (response.ok && data.message) {
+                    return { success: true, data };
+                }
+                return { success: false, error: 'Некорректный ответ' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 2: Получение объектов
+        async function testProperties() {
+            try {
+                const response = await fetch(`${API_URL}/properties`);
+                const data = await response.json();
+                if (response.ok && Array.isArray(data) && data.length > 0) {
+                    return { success: true, data: `Найдено ${data.length} объектов` };
+                }
+                return { success: false, error: 'Нет объектов или некорректный ответ' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 3: Регистрация
+        async function testRegister() {
+            const testEmail = `test_${Date.now()}@test.ru`;
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: 'Тестовый Пользователь',
+                        email: testEmail,
+                        password: 'test123'
+                    })
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    testUserId = data.user.id;
+                    authToken = data.token;
+                    return { success: true, data: `Пользователь создан: ${testEmail}` };
+                }
+                return { success: false, error: data.error || 'Ошибка регистрации' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 4: Вход
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'admin@domontime.ru',
+                        password: 'admin123'
+                    })
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    authToken = data.token;
+                    return { success: true, data: 'Вход выполнен (администратор)' };
+                }
+                return { success: false, error: data.error || 'Ошибка входа' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 5: Избранное (добавление)
+        async function testAddFavorite() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/favorites/1`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    return { success: true, data: 'Объект добавлен в избранное' };
+                }
+                return { success: false, error: data.error || 'Ошибка добавления' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 6: Корзина (добавление)
+        async function testAddToCart() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/cart/1`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                });
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    return { success: true, data: 'Объект добавлен в корзину' };
+                }
+                return { success: false, error: data.error || 'Ошибка добавления' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 7: Получение избранного
+        async function testGetFavorites() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/favorites`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const data = await response.json();
+                if (response.ok && Array.isArray(data)) {
+                    return { success: true, data: `Найдено ${data.length} объектов в избранном` };
+                }
+                return { success: false, error: 'Некорректный ответ' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 8: Получение корзины
+        async function testGetCart() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/cart`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const data = await response.json();
+                if (response.ok && Array.isArray(data)) {
+                    return { success: true, data: `Найдено ${data.length} объектов в корзине` };
+                }
+                return { success: false, error: 'Некорректный ответ' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 9: Статистика (админ)
+        async function testAdminStats() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/admin/stats`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const data = await response.json();
+                if (response.ok && data.totalProperties !== undefined) {
+                    return { 
+                        success: true, 
+                        data: `Объектов: ${data.totalProperties}, Заказов: ${data.totalOrders}, Пользователей: ${data.totalUsers}` 
+                    };
+                }
+                return { success: false, error: data.error || 'Ошибка получения статистики' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Тест 10: Все заказы (админ)
+        async function testAdminOrders() {
+            if (!authToken) {
+                return { success: false, error: 'Нет токена авторизации' };
+            }
+            try {
+                const response = await fetch(`${API_URL}/admin/orders`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const data = await response.json();
+                if (response.ok && Array.isArray(data)) {
+                    return { success: true, data: `Найдено ${data.length} заказов` };
+                }
+                return { success: false, error: data.error || 'Ошибка получения заказов' };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // ========== ЗАПУСК ТЕСТОВ ==========
+
+        const tests = [
+            { id: 'server', title: '🖥️ Проверка сервера', description: 'GET /api/test - проверка что сервер работает', run: testServer },
+            { id: 'properties', title: '🏠 Получение объектов', description: 'GET /api/properties - получение списка объектов', run: testProperties },
+            { id: 'register', title: '📝 Регистрация', description: 'POST /api/auth/register - создание тестового пользователя', run: testRegister },
+            { id: 'login', title: '🔑 Вход', description: 'POST /api/auth/login - вход под администратором', run: testLogin },
+            { id: 'favorites-add', title: '⭐ Добавление в избранное', description: 'POST /api/favorites/:id - добавление объекта в избранное', run: testAddFavorite },
+            { id: 'cart-add', title: '🛒 Добавление в корзину', description: 'POST /api/cart/:id - добавление объекта в корзину', run: testAddToCart },
+            { id: 'favorites-get', title: '📋 Получение избранного', description: 'GET /api/favorites - получение списка избранного', run: testGetFavorites },
+            { id: 'cart-get', title: '📦 Получение корзины', description: 'GET /api/cart - получение списка корзины', run: testGetCart },
+            { id: 'admin-stats', title: '📊 Статистика (админ)', description: 'GET /api/admin/stats - получение статистики', run: testAdminStats },
+            { id: 'admin-orders', title: '📋 Все заказы (админ)', description: 'GET /api/admin/orders - получение всех заказов', run: testAdminOrders }
+        ];
+
+        // Создаем карточки тестов
+        tests.forEach(test => {
+            createTestCard(test.id, test.title, test.description);
+        });
+
+        // Функция запуска теста
+        async function runTest(testId) {
+            const test = tests.find(t => t.id === testId);
+            if (!test) return;
+
+            const btn = document.getElementById(`btn-${testId}`);
+            btn.disabled = true;
+            btn.textContent = '⏳ Выполняется...';
+            
+            updateTestStatus(testId, 'running');
+
+            try {
+                const result = await test.run();
+                if (result.success) {
+                    updateTestStatus(testId, 'success', result.data);
+                } else {
+                    updateTestStatus(testId, 'error', `❌ ${result.error}`);
+                }
+            } catch (error) {
+                updateTestStatus(testId, 'error', `❌ ${error.message}`);
+            }
+
+            btn.disabled = true;
+            btn.textContent = '✅ Выполнено';
+        }
+
+        // Запускаем все тесты по очереди с задержкой
+        async function runAllTests() {
+            for (const test of tests) {
+                await new Promise(resolve => setTimeout(resolve, 500));
+                await runTest(test.id);
+            }
+        }
+
+        // Автоматический запуск через 1 секунду
+        setTimeout(() => {
+            runAllTests();
+        }, 1000);
+
+        console.log('🧪 Тестирование API началось!');
+        console.log('📊 Откройте страницу для просмотра результатов');
+    </script>
+
+</body>
+</html>
