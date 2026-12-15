@@ -12,6 +12,7 @@ import ContactsPage from './pages/ContactsPage'
 import HelpPage from './pages/HelpPage'
 import ProfilePage from './pages/ProfilePage'
 import EstimatePage from './pages/EstimatePage'
+import ArticlePage from './pages/ArticlePage'
 // Импорты для админки
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
@@ -59,6 +60,7 @@ function App() {
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/help" element={<HelpPage />} />
           <Route path="/estimate" element={<EstimatePage />} />
+          <Route path="/articles/kak-snyat-kvartiru-bez-posrednikov" element={<ArticlePage />} />
           <Route path="/profile" element={
             <AuthRoute>
               <ProfilePage />
