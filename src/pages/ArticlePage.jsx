@@ -11,6 +11,12 @@ const ArticlePage = () => {
         'Пошаговая инструкция: как снять квартиру без посредников и комиссии. Документы, проверка собственника, договор и залог. Советы RealEstatePro.'
       );
     }
+
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Как снять квартиру без посредников: пошаговая инструкция');
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Пошаговая инструкция: документы, проверка собственника, договор и залог. Советы RealEstatePro.');
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', 'https://dara-aks3349.github.io/images/1.1.png');
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://dara-aks3349.github.io/articles/kak-snyat-kvartiru-bez-posrednikov');
+    document.querySelector('meta[property="og:type"]')?.setAttribute('content', 'article');
   }, []);
 
   const articleSchema = {
