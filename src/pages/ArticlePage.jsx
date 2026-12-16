@@ -14,7 +14,7 @@ const ArticlePage = () => {
 
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Как снять квартиру без посредников: пошаговая инструкция');
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Пошаговая инструкция: документы, проверка собственника, договор и залог. Советы RealEstatePro.');
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content', 'https://dara-aks3349.github.io/og-cover.jpg');
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', 'https://dara-aks3349.github.io/images/og-article.jpg');
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://dara-aks3349.github.io/articles/kak-snyat-kvartiru-bez-posrednikov');
     document.querySelector('meta[property="og:type"]')?.setAttribute('content', 'article');
   }, []);
