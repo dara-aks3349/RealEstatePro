@@ -14,7 +14,7 @@ const ArticlePage = () => {
 
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', 'Как снять квартиру без посредников: пошаговая инструкция');
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', 'Пошаговая инструкция: документы, проверка собственника, договор и залог. Советы RealEstatePro.');
-    document.querySelector('meta[property="og:image"]')?.setAttribute('content', 'https://dara-aks3349.github.io/images/og-article.jpg');
+    document.querySelector('meta[property="og:image"]')?.setAttribute('content', 'https://dara-aks3349.github.io/og-article.jpg');
     document.querySelector('meta[property="og:url"]')?.setAttribute('content', 'https://dara-aks3349.github.io/articles/kak-snyat-kvartiru-bez-posrednikov');
     document.querySelector('meta[property="og:type"]')?.setAttribute('content', 'article');
   }, []);
@@ -24,7 +24,7 @@ const ArticlePage = () => {
     "@type": "Article",
     "headline": "Как снять квартиру без посредников: пошаговая инструкция",
     "description": "Пошаговая инструкция: как снять квартиру без посредников и комиссии. Документы, проверка собственника, договор и залог.",
-    "image": "https://dara-aks3349.github.io/images/og-article.jpg",
+    "image": "https://dara-aks3349.github.io/og-article.jpg",
     "author": { "@type": "Organization", "name": "RealEstatePro" },
     "publisher": { "@type": "Organization", "name": "RealEstatePro" },
     "datePublished": "2026-12-02",
