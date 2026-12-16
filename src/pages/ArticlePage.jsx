@@ -24,7 +24,7 @@ const ArticlePage = () => {
     "@type": "Article",
     "headline": "Как снять квартиру без посредников: пошаговая инструкция",
     "description": "Пошаговая инструкция: как снять квартиру без посредников и комиссии. Документы, проверка собственника, договор и залог.",
-    "image": "https://dara-aks3349.github.io/images/1.1.png",
+    "image": "https://dara-aks3349.github.io/images/og-article.jpg",
     "author": { "@type": "Organization", "name": "RealEstatePro" },
     "publisher": { "@type": "Organization", "name": "RealEstatePro" },
     "datePublished": "2026-12-02",
