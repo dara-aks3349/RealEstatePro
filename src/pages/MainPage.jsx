@@ -8,72 +8,72 @@ function MainPage() {
   const navigate = useNavigate()
   const [currentReview, setCurrentReview] = useState(0)
   
-  const reviews = [
-    {
-      id: 1,
-      author: 'Алексей',
-      city: 'Москва',
-      text: 'Купил квартиру через RealEstatePro. Очень доволен! Сделали полную юридическую проверку, помогли с ипотекой. Всё прошло быстро и безопасно. Рекомендую!',
-      image: '/review-image1.png',
-      rating: 5
-    },
-    {
-      id: 2,
-      author: 'Елена',
-      city: 'Санкт-Петербург',
-      text: 'Сдала свою квартиру через агентство. Нашли хороших жильцов за 3 дня. Всё оформили официально, документы в порядке. Спасибо команде!',
-      image: '/review-image2.png',
-      rating: 5
-    },
-    {
-      id: 3,
-      author: 'Дмитрий',
-      city: 'Казань',
-      text: 'Покупали дом в Подмосковье. Агент помог с торгом, сэкономили 500 000 ₽. Юридическая проверка на высшем уровне. Обязательно обращусь ещё!',
-      image: '/review-image3.png',
-      rating: 5
-    },
-    {
-      id: 4,
-      author: 'Мария',
-      city: 'Калининград',
-      text: 'Снимала квартиру у моря. Всё понравилось: быстро подобрали вариант, помогли с договором. Отличный сервис!',
-      image: '/review-image4.png',
-      rating: 5
-    },
-    {
-      id: 5,
-      author: 'Иван',
-      city: 'Новосибирск',
-      text: 'Продал свою квартиру через RealEstatePro. Сделали профессиональную оценку, выставили адекватную цену. Продали за 2 недели!',
-      image: '/review-image5.png',
-      rating: 5
-    },
-    {
-      id: 6,
-      author: 'Анна',
-      city: 'Екатеринбург',
-      text: 'Покупали квартиру в новостройке. Сопровождали на всех этапах, помогли с оформлением. Очень благодарна команде!',
-      image: '/review-image6.png',
-      rating: 5
-    },
-    {
-      id: 7,
-      author: 'Сергей',
-      city: 'Нижний Новгород',
-      text: 'Снимал офис для бизнеса. Быстро нашли подходящий вариант, договорились с собственником о хороших условиях.',
-      image: '/review-image7.png',
-      rating: 5
-    },
-    {
-      id: 8,
-      author: 'Ольга',
-      city: 'Кисловодск',
-      text: 'Купили дом в горах. Агент был с нами всё время, помог с оформлением документов. Спасибо за отличную работу!',
-      image: '/review-image8.png',
-      rating: 5
-    }
-  ]
+const reviews = [
+  {
+    id: 1,
+    author: 'Алексей',
+    city: 'Москва',
+    text: 'Купил квартиру через RealEstatePro. Очень доволен! Сделали полную юридическую проверку, помогли с ипотекой. Всё прошло быстро и безопасно. Рекомендую!',
+    image: '/review-image1.webp',
+    rating: 5
+  },
+  {
+    id: 2,
+    author: 'Елена',
+    city: 'Санкт-Петербург',
+    text: 'Сдала свою квартиру через агентство. Нашли хороших жильцов за 3 дня. Всё оформили официально, документы в порядке. Спасибо команде!',
+    image: '/review-image2.webp',
+    rating: 5
+  },
+  {
+    id: 3,
+    author: 'Дмитрий',
+    city: 'Казань',
+    text: 'Покупали дом в Подмосковье. Агент помог с торгом, сэкономили 500 000 ₽. Юридическая проверка на высшем уровне. Обязательно обращусь ещё!',
+    image: '/review-image3.webp',
+    rating: 5
+  },
+  {
+    id: 4,
+    author: 'Мария',
+    city: 'Калининград',
+    text: 'Снимала квартиру у моря. Всё понравилось: быстро подобрали вариант, помогли с договором. Отличный сервис!',
+    image: '/review-image4.webp',
+    rating: 5
+  },
+  {
+    id: 5,
+    author: 'Иван',
+    city: 'Новосибирск',
+    text: 'Продал свою квартиру через RealEstatePro. Сделали профессиональную оценку, выставили адекватную цену. Продали за 2 недели!',
+    image: '/review-image5.webp',
+    rating: 5
+  },
+  {
+    id: 6,
+    author: 'Анна',
+    city: 'Екатеринбург',
+    text: 'Покупали квартиру в новостройке. Сопровождали на всех этапах, помогли с оформлением. Очень благодарна команде!',
+    image: '/review-image6.webp',
+    rating: 5
+  },
+  {
+    id: 7,
+    author: 'Сергей',
+    city: 'Нижний Новгород',
+    text: 'Снимал офис для бизнеса. Быстро нашли подходящий вариант, договорились с собственником о хороших условиях.',
+    image: '/review-image7.webp',
+    rating: 5
+  },
+  {
+    id: 8,
+    author: 'Ольга',
+    city: 'Кисловодск',
+    text: 'Купили дом в горах. Агент был с нами всё время, помог с оформлением документов. Спасибо за отличную работу!',
+    image: '/review-image8.webp',
+    rating: 5
+  }
+]
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -190,7 +190,14 @@ function MainPage() {
         
         <div className="review-card">
           <div className="review-image">
-            <img src={reviews[currentReview].image} alt={reviews[currentReview].author} />
+            <img
+              src={reviews[currentReview].image}
+              alt={reviews[currentReview].author}
+              width="400"
+              height="300"
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
           <div className="review-content">
             <div className="review-header">

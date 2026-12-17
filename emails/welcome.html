@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RealEstatePro — приветственное письмо</title>
+  <style>
+    .email-wrapper {
+        width: 100%;
+        background-color: #FCFAEB;
+        font-family: Arial, sans-serif;
+        color: #243F5C;
+    }
+    .email-container {
+        width: 100%;
+        max-width: 600px;
+        background-color: #FFFFFF;
+        border-collapse: collapse;
+    }
+    .email-header {
+        padding: 20px;
+        background-color: #243F5C;
+        text-align: center;
+    }
+    .email-content {
+        padding: 24px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #243F5C;
+    }
+    .email-content h1 {
+        color: #243F5C;
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+    .email-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+    .promo {
+        padding: 16px;
+        background-color: #97C9EA;
+        color: #243F5C;
+        text-align: center;
+        border-radius: 10px;
+        font-size: 18px;
+    }
+    .email-action {
+        padding: 24px;
+        text-align: center;
+    }
+    .email-button {
+        display: inline-block;
+        padding: 14px 28px;
+        background-color: #243F5C;
+        color: #FCFAEB;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+    .email-footer {
+        padding: 20px;
+        background-color: #FCFAEB;
+        font-size: 13px;
+        text-align: center;
+        color: #243F5C;
+        border-top: 1px solid #97C9EA;
+    }
+    .email-footer a {
+        color: #243F5C;
+        text-decoration: underline;
+    }
+    .preheader {
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+    }
+    @media (max-width: 600px) {
+        .email-content { padding: 16px; font-size: 15px; }
+        .email-button { display: block; width: 100%; box-sizing: border-box; }
+    }
+  </style>
+</head>
+<body>
+    <div class="preheader"> Подборка квартир и домов в вашем городе — успейте забронировать</div>
+    <table class="email-wrapper" role="presentation">
+    <tr>
+        <td align="center">
+        <table class="email-container" role="presentation">
+            <tr>
+            <td class="email-header">
+                <img src=".../logo.png" alt="RealEstatePro" width="180" height="40" />
+            </td>
+            </tr>
+            <tr>
+            <td class="email-content">
+                <img class="email-image" src="hero.jpg" alt="Современная квартира в Москве" />
+                <h1>Добро пожаловать в RealEstatePro!</h1>
+                <p>Спасибо, что подписались. Теперь вы первыми узнаёте о новых объектах в вашем городе.</p>
+                <p class="promo">Промокод на скидку 10%: <strong>HOME10</strong></p>
+            </td>
+            </tr>
+            <tr>
+            <td class="email-action">
+                <a class="email-button"
+                href="https://realestatepro.ru/catalog?utm_source=email&amp;utm_medium=newsletter&amp;utm_campaign=welcome">
+                Выбрать объект
+                </a>
+            </td>
+            </tr>
+            <tr>
+            <td class="email-footer">
+                <p>RealEstatePro, Москва, ул. Зацепский Вал, д. 1</p>
+                <p>Вы получили это письмо после подтверждения подписки.</p>
+                <a href="https://realestatepro.ru/unsubscribe">Отписаться</a>
+            </td>
+            </tr>
+        </table>
+        </td>
+    </tr>
+    </table>
+</body>
+</html>

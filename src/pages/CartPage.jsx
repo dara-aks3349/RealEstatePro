@@ -45,7 +45,6 @@ function CartPage() {
     })
   }
 
-  // ✅ ИСПРАВЛЕННЫЙ МЕТОД - ДОБАВЛЕН await
   const handleSubmitOrder = async (e) => {
     e.preventDefault()
     
@@ -62,7 +61,6 @@ function CartPage() {
     setIsSubmitting(true)
     
     try {
-      // ✅ ДОБАВЛЕН await
       const result = await createOrder({
         name: formData.name,
         email: formData.email,
@@ -182,6 +180,7 @@ function CartPage() {
                       <input
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         placeholder="Иван Петров"
@@ -193,6 +192,8 @@ function CartPage() {
                       <input
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        inputMode="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         placeholder="you@example.com"
@@ -207,6 +208,8 @@ function CartPage() {
                       <input
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
                         value={formData.phone}
                         onChange={handleInputChange}
                         placeholder="+7 (999) 123-45-67"

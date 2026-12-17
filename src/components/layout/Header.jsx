@@ -72,7 +72,7 @@ function Header() {
         <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`} onClick={closeMenu}></div>
 
         {/* Кнопка бургер-меню */}
-        <button className="burger" onClick={toggleMenu}>
+        <button className="burger" onClick={toggleMenu} aria-label={isMenuOpen ? 'Закрыть меню' : 'Открыть меню'}>
           {isMenuOpen ? '✕' : '☰'}
         </button>
 

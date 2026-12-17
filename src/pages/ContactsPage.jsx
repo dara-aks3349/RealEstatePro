@@ -39,12 +39,9 @@ function ContactsPage() {
       if (result.success) {
         push(result.message, 'success')
         
-        // === ДОБАВИТЬ ВОТ ЭТОТ КОД ===
-        // Отправляем цель "Отправка формы" в Яндекс.Метрику
         if (window.ym) {
           window.ym(114708830, 'reachGoal', 'contact_form');
         }
-        // ==============================
 
         setFormData({
           name: '',
@@ -85,9 +82,9 @@ function ContactsPage() {
 
             <div className="content-card">
               <h2>📱 Связаться с нами</h2>
-              <p><strong>📞 Телефон:</strong> +7 (800) 555-35-35</p>
-              <p><strong>📧 Email:</strong> info@domontime.ru</p>
-              <p><strong>💬 Telegram:</strong> @domontime_support</p>
+              <p><strong>📞 Телефон:</strong> <a href="tel:+78005553535">+7 (800) 555-35-35</a></p>
+              <p><strong>📧 Email:</strong> <a href="mailto:info@domontime.ru">info@domontime.ru</a></p>
+              <p><strong>💬 Telegram:</strong> <a href="https://t.me/domontime_support" target="_blank" rel="noopener noreferrer">@domontime_support</a></p>
             </div>
           </div>
 
@@ -97,6 +94,7 @@ function ContactsPage() {
               <input
                 type="text"
                 name="name"
+                autoComplete="name"
                 placeholder="Ваше имя *"
                 value={formData.name}
                 onChange={handleChange}
@@ -105,6 +103,8 @@ function ContactsPage() {
               <input
                 type="email"
                 name="email"
+                autoComplete="email"
+                inputMode="email"
                 placeholder="Ваш Email *"
                 value={formData.email}
                 onChange={handleChange}
@@ -113,6 +113,8 @@ function ContactsPage() {
               <input
                 type="tel"
                 name="phone"
+                autoComplete="tel"
+                inputMode="tel"
                 placeholder="Телефон"
                 value={formData.phone}
                 onChange={handleChange}
